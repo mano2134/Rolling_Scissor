@@ -1,0 +1,301 @@
+.admin-header { align-items: center; }
+
+.admin-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  justify-content: flex-start;
+}
+
+.admin-actions button {
+  flex: 1 1 auto;
+  min-width: 120px;
+  padding: 6px 8px;
+  font-size: 12px;
+}
+
+@media (max-width: 480px) {
+  .admin-actions button {
+    flex-basis: 100%;
+    max-width: 100%;
+    margin-bottom: 6px;
+  }
+}
+
+.admin-stats {
+  display: flex;
+  gap: clamp(8px, 2vw, 15px);
+  margin-bottom: 2rem;
+  width: 100%;
+}
+
+.admin-stat-card {
+  flex: 1; /* Equally distributed width */
+  min-width: 0; /* Prevents overflow of internal text */
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  padding: clamp(10px, 2vw, 20px);
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+  text-align: center;
+}
+
+.admin-stat-card:hover {
+  background: rgba(255, 255, 255, 0.05);
+  transform: translateY(-4px);
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.admin-stat-card.active {
+  background: rgba(255, 255, 255, 0.06);
+  box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+  border-width: 2px;
+}
+
+.admin-stat-num {
+  font-family: var(--font-display);
+  font-size: 32px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.admin-stat-label {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-top: 8px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* Tabs */
+.tab-row {
+  display: flex;
+  gap: 4px;
+  background: rgba(255,255,255,0.03);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 4px;
+  margin-bottom: 1.25rem;
+}
+
+.tab-item {
+  flex: 1;
+  text-align: center;
+  padding: 8px 4px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-muted);
+  cursor: pointer;
+  border-radius: var(--radius-sm);
+  transition: all 0.15s;
+}
+
+.tab-item:hover { color: var(--text); }
+
+.tab-item.active {
+  background: var(--purple-dim);
+  color: #a5a0ff;
+}
+
+/* Bookings */
+.bookings-list { display: flex; flex-direction: column; gap: 8px; }
+
+.booking-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 16px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  gap: 1rem;
+  transition: border-color 0.15s;
+}
+.booking-item:hover { border-color: rgba(108,99,255,0.2); }
+
+.booking-info { flex: 1; }
+.booking-name { font-size: 14px; font-weight: 600; color: var(--text); }
+.booking-meta { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+
+.booking-actions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.empty-state {
+  text-align: center;
+  color: var(--text-dim);
+  font-size: 13px;
+  padding: 2rem;
+}
+
+/* Modals & Overlays */
+.admin-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.75); /* Darker for better focus */
+  backdrop-filter: blur(15px); /* Stronger premium blur */
+  display: flex;
+  justify-content: center;
+  align-items: center; /* Centers on large screens */
+  padding: 2rem 1.5rem;
+  z-index: 2000;
+  overflow-y: auto; /* Allows scrolling the modal if it's too tall */
+  animation: fadeIn 0.3s ease;
+}
+
+@media (max-height: 700px) {
+  .admin-overlay {
+    align-items: flex-start; /* Prevents top cut-off on short screens */
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.admin-modal {
+  background: rgba(15, 20, 30, 0.95);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  width: 100%;
+  max-width: 440px;
+  padding: 2.5rem 2rem;
+  box-shadow: 0 40px 100px -20px rgba(0,0,0,0.8);
+  animation: modalScale 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  transform-origin: center;
+}
+
+@keyframes modalScale {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+}
+
+.modal-header h3 {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 700;
+  color: #fff;
+}
+
+.close-btn {
+  background: transparent;
+  border: none;
+  color: var(--text-dim);
+  font-size: 28px;
+  cursor: pointer;
+  line-height: 1;
+  transition: color 0.2s;
+}
+.close-btn:hover { color: var(--text); }
+
+.modal-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+/* User Management Grid */
+.users-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 4rem;
+}
+
+.user-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xl);
+  padding: 1.75rem;
+  transition: all 0.3s ease;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.25rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.user-card:hover {
+  border-color: var(--purple-border);
+  transform: translateY(-5px);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.user-card-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.user-card-name {
+  font-family: var(--font-display);
+  font-size: 18px;
+  font-weight: 700;
+  color: #fff;
+}
+
+.user-card-email {
+  font-size: 13px;
+  color: var(--text-dim);
+}
+
+.user-card-joined {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: var(--purple);
+  margin-top: 4px;
+}
+
+.user-card-actions {
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border);
+}
+
+.grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem;
+}
+
+@media (max-width: 768px) {
+  .admin-stat-card { padding: 10px 4px; }
+  .admin-stat-num { font-size: clamp(16px, 4vw, 22px); }
+  .admin-stat-label { font-size: 8px; letter-spacing: 0; }
+}
+
+
+@media (max-width: 480px) {
+  .admin-stats { gap: 4px; }
+  .admin-stat-card { padding: 8px 2px; border-radius: var(--radius-md); }
+  .admin-stat-num { font-size: 16px; }
+  .admin-stat-label { font-size: 7px; margin-top: 4px; }
+  /* Booking items stack for readability */
+  .booking-item { 
+    flex-direction: column; 
+    align-items: flex-start; 
+    gap: 0.75rem; 
+    padding: 1rem; 
+  }
+  .admin-actions button {
+    flex: 1 1 100%;
+    max-width: 100%;
+  }
+}
